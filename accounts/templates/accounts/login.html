@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <section class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg mt-20">
+        <h2 class="text-2xl font-bold mb-6 text-center">تسجيل الدخول</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="text-red-500 mb-4">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="w-full py-3 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors">
+                دخول
+            </button>
+        </form>
+
+        <p class="mt-4 text-center">
+            ما عندك حساب؟ <a href="{% url 'register' %}" class="text-blue-600 underline">سجل حساب جديد</a>
+        </p>
+    </section>
+</body>
+</html>
